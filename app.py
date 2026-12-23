@@ -35,16 +35,18 @@ footer{max-width:1160px;margin:25px auto;padding:20px;color:var(--muted);font-si
 </style></head><body>
 <header><div class="brand">PEGASUS <span>SECURITY</span></div><div class="tag">DEFENSIVE WINDOWS AUDIT</div></header>
 <main><div class="eyebrow">Protect · Inspect · Understand</div><h1>Know what is happening on your PC.</h1>
-<p class="intro">A consent-based Windows security toolkit. Download the local audit utility to review built-in Windows Defender status, firewall profiles, startup entries, running processes and active network connections. Optionally create a SHA-256 file-integrity baseline for a folder you choose.</p>
+<p class="intro">A consent-based Windows security toolkit. Download the local audit utility to review Windows Defender, firewall profiles, startup entries, running processes, network connections, and Windows webcam/microphone privacy-access history where Windows exposes it. It can also review Defender threat history, optionally launch a user-confirmed Defender quick scan, and create a SHA-256 integrity baseline.</p>
 <div class="notice">The audit runs on your Windows computer only when you launch it. Reports stay on your computer; nothing is uploaded to this website.</div>
 {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="notice">{{m}}</div>{% endfor %}{% endif %}{% endwith %}
 <div class="grid">
 <div class="card"><div class="symbol">◈</div><h2>Windows protection</h2><p>Review Microsoft Defender and real-time protection status reported by Windows.</p></div>
 <div class="card"><div class="symbol">⌁</div><h2>Startup & processes</h2><p>Inspect startup commands and running process names to spot entries you do not recognize.</p></div>
 <div class="card"><div class="symbol">◎</div><h2>Network overview</h2><p>View active network connections and owning process IDs using the Windows netstat utility.</p></div>
+<div class="card"><div class="symbol">◉</div><h2>Webcam & microphone privacy</h2><p>Review Windows per-app camera and microphone access timestamps when the operating system exposes them. This does not record or stream.</p></div>
+<div class="card"><div class="symbol">⌕</div><h2>Spyware-risk review</h2><p>Inspect startup entries, process inventory, Defender threat history, and network activity for items worth investigating.</p></div>
 <div class="card"><div class="symbol">⌗</div><h2>File integrity</h2><p>Optionally hash files in a folder you select to create a local SHA-256 baseline.</p></div>
 <div class="card"><div class="symbol">▤</div><h2>Local reports</h2><p>Save a timestamped JSON report locally for your own review and comparison.</p></div>
-<div class="card"><div class="symbol">✓</div><h2>Read-only checks</h2><p>No keylogging, password collection, hidden recording, persistence, or system changes.</p></div>
+<div class="card"><div class="symbol">✓</div><h2>Read-only checks</h2><p>No keylogging, password collection, camera/microphone recording, hidden monitoring, persistence, or automatic uploads.</p></div>
 </div>
 <div class="layout">
 <section class="panel"><h2>Windows audit utility</h2><p class="muted">Download the Python utility, install Python 3 on Windows if needed, then run it yourself. It uses Windows built-in read-only commands and the Python standard library.</p><a class="btn" href="/download-agent">Download Windows audit tool</a><p class="muted" style="font-size:12px">Run from Command Prompt: <code>python windows_security_audit.py</code></p></section>
