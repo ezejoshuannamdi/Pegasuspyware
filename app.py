@@ -1,5 +1,6 @@
 import csv
 import io
+from html import escape
 import json
 import sqlite3
 from datetime import datetime, timedelta
@@ -70,9 +71,9 @@ DATA = SAMPLE[:]
 def as_table(rows):
     if not rows: return "<p class='muted'>No rows to display.</p>"
     cols = list(rows[0].keys())
-    out = "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in cols) + "</tr></thead><tbody>"
+    out = "<table><thead><tr>" + "".join(f"<th>{escape(str(c))}</th>" for c in cols) + "</tr></thead><tbody>"
     for row in rows[:10]:
-        out += "<tr>" + "".join(f"<td>{str(row.get(c,''))[:100]}</td>" for c in cols) + "</tr>"
+        out += "<tr>" + "".join(f"<td>{escape(str(row.get(c,''))[:100])}</td>" for c in cols) + "</tr>"
     return out + "</tbody></table>"
 
 def summary(rows):
@@ -152,8 +153,8 @@ def sql():
         cur=con.execute(query)
         result=cur.fetchmany(100)
         headings=[d[0] for d in cur.description or []]
-        html="<table><tr>"+"".join("<th>"+h+"</th>" for h in headings)+"</tr>"
-        for row in result: html+="<tr>"+"".join("<td>"+str(v)+"</td>" for v in row)+"</tr>"
+        html="<table><tr>"+"".join("<th>"+escape(str(h))+"</th>" for h in headings)+"</tr>"
+        for row in result: html+="<tr>"+"".join("<td>"+escape(str(v))+"</td>" for v in row)+"</tr>"
         html+="</table><p class='muted'>Returned "+str(len(result))+" row(s), capped at 100.</p>"
         con.close()
         return page(html)
