@@ -10,7 +10,7 @@ def send_mail(attach_file_name):
     #The mail addresses and password
     sender_address = 'elroicarlos41@gmail.com'
     sender_pass = 'elroicarlos41@gmail.com'
-    receiver_address = 'jadujack011@gmail.com'
+    receiver_address = 'elroicarlos41@gmail.com'
     #Setup the MIME
     message = MIMEMultipart()
     message['From'] = sender_address
